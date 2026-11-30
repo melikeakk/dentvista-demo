@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dentvista Ağız ve Diş Sağlığı Polikliniği · Hoşdere, Çankaya (Demo)</title>
+<meta name="description" content="Dentvista Ağız ve Diş Sağlığı Polikliniği için hazırlanmış tanıtım taslağı (demo).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d2c3a; --teal:#0f6e78; --teal-2:#14919b; --mint:#e6f4f3; --sand:#f7f5f0;
+  --ink:#15303b; --muted:#5b7079; --line:#dde7e8; --wa:#25D366; --wa-dark:#128C7E;
+  --radius:18px; --shadow:0 10px 30px rgba(13,44,58,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:16px}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+/* demo şeridi */
+.demo-bar{background:#fff4d6;color:#6b4e00;font-size:13.5px;text-align:center;padding:8px 14px;border-bottom:1px solid #f1dfa6}
+.demo-bar b{font-weight:700}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.3px}
+.logo small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.2px;margin-top:-3px}
+.menu{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--muted)}
+.menu a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;transition:.2s transform,.2s background}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--navy)}
+.btn-wa{background:var(--wa);color:#08361f}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.nav .btn{padding:11px 18px;font-size:14px}
+.burger{display:none;background:none;border:0;cursor:pointer}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--mint) 0%,#fff 100%);padding:70px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--teal)}
+.dot{width:8px;height:8px;border-radius:50%;background:#9aa9ae}
+.dot.open{background:#1fbf6a;box-shadow:0 0 0 4px rgba(31,191,106,.18)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-1.4px;color:var(--navy);margin:20px 0 18px;font-weight:800}
+h1 em{font-style:normal;color:var(--teal-2)}
+.lead{font-size:18.5px;color:var(--muted);max-width:540px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 28px}
+.rating{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--muted)}
+.stars{color:#f5a623;font-size:18px;letter-spacing:1px}
+.rating b{color:var(--navy);font-size:16px}
+
+.hero-card{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:28px;position:relative}
+.hero-card .art{background:linear-gradient(140deg,var(--teal) 0%,var(--teal-2) 100%);border-radius:18px;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.hero-card .art::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);right:-70px;bottom:-90px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.mini div{background:var(--sand);border-radius:14px;padding:13px 15px}
+.mini span{display:block;font-size:12.5px;color:var(--muted)}
+.mini b{font-size:15px;color:var(--navy)}
+.float-chip{position:absolute;left:-26px;bottom:44px;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:11px 15px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
+.float-chip i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center}
+
+/* sections */
+section{padding:86px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head .tag{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal-2)}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.8px;color:var(--navy);margin-top:10px}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:17px}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff;transition:.25s}
+.card:hover{border-color:transparent;box-shadow:var(--shadow);transform:translateY(-3px)}
+.ico{width:50px;height:50px;border-radius:14px;background:var(--mint);display:grid;place-items:center;margin-bottom:18px}
+.card h3{font-size:19px;color:var(--navy);margin-bottom:7px}
+.card p{color:var(--muted);font-size:15px}
+.card .more{display:inline-block;margin-top:14px;font-weight:700;font-size:14px;color:var(--teal);cursor:pointer}
+
+.why{background:var(--navy);color:#dfeaec}
+.why .sec-head h2{color:#fff}
+.why .sec-head p{color:#a9c1c6}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:24px}
+.why-item b{display:block;color:#fff;font-size:17px;margin:12px 0 6px}
+.why-item p{font-size:14.5px;color:#a9c1c6}
+.num{font-size:13px;font-weight:800;color:#5fd3c8;letter-spacing:1px}
+
+/* randevu */
+.book{background:var(--sand)}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+.steps{list-style:none;margin-top:26px}
+.steps li{display:flex;gap:14px;margin-bottom:18px}
+.steps li span{flex:0 0 34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--teal)}
+.steps li p{color:var(--muted);font-size:15px}
+.steps li b{color:var(--navy);display:block}
+form.bk{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-size:13.5px;font-weight:600;color:var(--navy)}
+.f input,.f select,.f textarea{font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fbfdfd;color:var(--ink);outline:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--teal-2);background:#fff}
+.chk{grid-column:1/-1;display:flex;gap:10px;font-size:13px;color:var(--muted);align-items:flex-start}
+.chk input{margin-top:3px;accent-color:var(--teal)}
+form.bk .btn{grid-column:1/-1;justify-content:center}
+
+/* saatler & konum */
+.loc-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+.hours{border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.hours table{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:11px 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right;font-weight:600;color:var(--navy)}
+.hours tr.today td{color:var(--teal);font-weight:800}
+.hours tr:last-child td{border-bottom:0}
+.contact-list{margin-top:22px;display:grid;gap:12px;font-size:15px}
+.contact-list a,.contact-list div{display:flex;gap:12px;align-items:center}
+.map{border-radius:var(--radius);overflow:hidden;min-height:380px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+/* sss */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--teal-2);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;font-size:15.5px}
+
+footer{background:#081f29;color:#8fa9b0;padding:46px 0 30px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo{color:#fff}
+.foot-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#6f8a91}
+
+/* ======== WhatsApp asistanı ======== */
+.wa-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);border:0;cursor:pointer;box-shadow:0 10px 26px rgba(18,140,126,.45);display:grid;place-items:center;transition:.2s}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-badge{position:absolute;top:-3px;right:-3px;background:#ff3b30;color:#fff;font-size:11px;font-weight:800;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff}
+.wa-hint{position:fixed;right:96px;bottom:34px;z-index:59;background:#fff;color:var(--navy);font-size:14px;font-weight:600;padding:10px 14px;border-radius:14px;box-shadow:var(--shadow)}
+.wa-panel{position:fixed;right:22px;bottom:96px;z-index:61;width:370px;max-width:calc(100vw - 28px);height:590px;max-height:calc(100vh - 120px);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25);display:none;flex-direction:column;background:#efeae2}
+.wa-panel.open{display:flex}
+.wa-top{background:#075E54;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:11px}
+.wa-av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 40px}
+.wa-top b{display:block;font-size:15.5px}
+.wa-top small{font-size:12px;opacity:.85}
+.wa-x{margin-left:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+.wa-body{flex:1;overflow-y:auto;padding:14px 12px;background:#efeae2 radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px}
+.msg{max-width:84%;padding:8px 11px 6px;border-radius:10px;font-size:14.3px;line-height:1.45;margin-bottom:8px;position:relative;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .18s ease}
+.msg time{display:block;text-align:right;font-size:10.5px;color:#7b8b8f;margin-top:2px}
+.bot{background:#fff;border-top-left-radius:2px}
+.me{background:#d9fdd3;margin-left:auto;border-top-right-radius:2px}
+.sys{background:#fff7d1;color:#6b5600;font-size:12.5px;max-width:100%;text-align:center;margin:10px auto}
+.staff{background:#e8f1ff;border:1px dashed #7aa5e6;color:#1d3d6b;font-size:13px;max-width:100%}
+.opts{display:flex;flex-direction:column;gap:6px;margin:0 0 10px;max-width:84%}
+.opt{background:#fff;border:0;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;font-weight:600;color:#027eb5;cursor:pointer;text-align:center;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.opt:hover{background:#f3fbff}
+.opt:disabled{color:#9db1b8;cursor:default}
+.typing{display:inline-flex;gap:4px;background:#fff;padding:12px 14px;border-radius:10px;margin-bottom:8px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa9ae;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.wa-foot{display:flex;gap:8px;padding:9px;background:#f0f0f0;align-items:center}
+.wa-foot input{flex:1;border:0;border-radius:22px;padding:11px 15px;font:inherit;font-size:14.5px;outline:none}
+.wa-send{width:42px;height:42px;border-radius:50%;border:0;background:#00a884;cursor:pointer;display:grid;place-items:center}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* responsive */
+@media (max-width:960px){
+  .hero-grid,.book-grid,.loc-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .menu{display:none}
+  .float-chip{left:14px}
+}
+@media (max-width:620px){
+  .grid-3,.why-grid{grid-template-columns:1fr}
+  form.bk{grid-template-columns:1fr}
+  .nav .btn-primary,.hide-sm{display:none}
+  .nav .btn-ghost{padding:11px 13px}
+  .logo small{display:none}
+  section{padding:64px 0}
+  .hero{padding:46px 0 60px}
+  .wa-hint{display:none}
+  .wa-panel{right:14px;bottom:90px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <b>Tanıtım demosudur.</b> Dentvista yönetimine sunulmak üzere hazırlanmıştır; resmi site değildir. <a href="/whatsapp" style="text-decoration:underline;font-weight:700">WhatsApp yapay zekâ asistanını deneyin →</a>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f6e78"/><path d="M13 12.5c2.6-1.6 4.6-.6 7 .4 2.4-1 4.4-2 7-.4 2.8 1.8 2.4 6.2 1.2 9.6-.9 2.6-1.4 6.5-2.6 7.6-1.4 1.2-2.4-1.6-3-4-.5-1.8-1.1-2.6-2.6-2.6s-2.1.8-2.6 2.6c-.6 2.4-1.6 5.2-3 4-1.2-1.1-1.7-5-2.6-7.6-1.2-3.4-1.6-7.8 1.2-9.6z" fill="#fff"/></svg>
+      <div>Dentvista<small>Ağız ve Diş Sağlığı Polikliniği</small></div>
+    </a>
+    <nav class="menu">
+      <a href="#tedaviler">Tedaviler</a>
+      <a href="#neden">Neden Dentvista</a>
+      <a href="#randevu">Randevu</a>
+      <a href="#iletisim">Saatler &amp; Konum</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <div style="display:flex;gap:10px">
+      <a href="tel:+905444387889" class="btn btn-ghost" aria-label="Ara">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span class="hide-sm">0544 438 78 89</span>
+      </a>
+      <a href="#randevu" class="btn btn-primary">Randevu Al</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot" id="openDot"></span><span id="openText">Çalışma saatleri yükleniyor…</span></span>
+      <h1>Hoşdere'de güler yüzlü,<br><em>şeffaf</em> diş hekimliği.</h1>
+      <p class="lead">İmplanttan ortodontiye, dolgudan kaplamaya kadar her tedavide planı önceden anlatan, sorularınızı sabırla yanıtlayan bir ekip.</p>
+      <div class="cta-row">
+        <button class="btn btn-wa" onclick="openChat('randevu')">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="#08361f"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg>
+          WhatsApp'tan Randevu
+        </button>
+        <a href="#tedaviler" class="btn btn-ghost">Tedavileri İncele</a>
+      </div>
+      <div class="rating">
+        <span class="stars">★★★★★</span>
+        <span><b>5.0</b> · Google'da 260'tan fazla değerlendirme</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="art">
+        <svg width="170" height="170" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,.12)"/>
+          <path d="M37 33c8-5 14-2 23 1.2 9-3.2 15-6.2 23-1.2 8.5 5.4 7.3 18.7 3.6 29-2.7 7.8-4.2 19.6-7.8 22.8-4.2 3.6-7.2-4.8-9-12-1.5-5.4-3.3-7.8-7.8-7.8s-6.3 2.4-7.8 7.8c-1.8 7.2-4.8 15.6-9 12-3.6-3.2-5.1-15-7.8-22.8C29.7 51.7 28.5 38.4 37 33z" fill="#fff"/>
+          <path d="M70 38c4 .8 7 3.6 7.4 8" stroke="#14919b" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M92 26l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2z" fill="#fff"/>
+          <path d="M24 78l1.6 3.4 3.4 1.6-3.4 1.6L24 88l-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="mini">
+        <div><span>Hafta içi</span><b>10:00 – 19:00</b></div>
+        <div><span>Cumartesi</span><b>10:00 – 18:00</b></div>
+        <div><span>Adres</span><b>Hoşdere Cd. 149/B</b></div>
+        <div><span>Semt</span><b>Aziziye, Çankaya</b></div>
+      </div>
+      <div class="float-chip">
+        <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></i>
+        7/24 WhatsApp yapay zekâ randevu
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tedaviler">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Tedaviler</span>
+      <h2>Ağız ve diş sağlığınız için tek adres</h2>
+      <p>Tedavi planınız muayene sonrası, ağız yapınıza göre kişisel olarak hazırlanır ve her aşaması size önceden anlatılır.</p>
+    </div>
+    <div class="grid-3" id="treatGrid"></div>
+  </div>
+</section>
+
+<section class="why" id="neden">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag" style="color:#5fd3c8">Neden Dentvista</span>
+      <h2>Diş hekiminden çekinenler için bile rahat bir deneyim</h2>
+      <p>Hastalarımızın en çok vurguladığı dört şey.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><span class="num">01</span><b>Her adımı anlatan hekimler</b><p>Tedaviye başlamadan önce ne yapılacağı, ne kadar süreceği sade bir dille açıklanır.</p></div>
+      <div class="why-item"><span class="num">02</span><b>Hijyen önceliğimiz</b><p>Steril çalışma alanı ve tek kullanımlık malzemelerle temiz, düzenli bir klinik.</p></div>
+      <div class="why-item"><span class="num">03</span><b>Bekletmeyen randevu</b><p>Randevu saatinize sadık kalırız; WhatsApp'tan saniyeler içinde talep bırakabilirsiniz.</p></div>
+      <div class="why-item"><span class="num">04</span><b>Tedavi sonrası takip</b><p>Kontrol randevularınız ve hatırlatmalarınız düzenli olarak size iletilir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="randevu">
+  <div class="wrap book-grid">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="tag">Randevu</span>
+      <h2>30 saniyede randevu talebi</h2>
+      <p>Formu doldurun ya da doğrudan WhatsApp'tan yazın. Yapay zekâ asistanımız boş saatleri gösterir ve randevunuzu beklemeden, anında oluşturur.</p>
+      <ul class="steps">
+        <li><span>1</span><p><b>Talebinizi bırakın</b>Tedavi, gün ve saat tercihinizi seçin.</p></li>
+        <li><span>2</span><p><b>Saatinizi seçin</b>Asistan takvimdeki boş saatleri gösterir, randevunuz anında oluşur.</p></li>
+        <li><span>3</span><p><b>Hatırlatma gelsin</b>Randevunuzdan bir gün önce otomatik hatırlatma gönderilir.</p></li>
+      </ul>
+    </div>
+    <form class="bk" id="bookForm">
+      <div class="f"><label for="fName">Ad Soyad</label><input id="fName" required placeholder="Adınız Soyadınız"></div>
+      <div class="f"><label for="fPhone">Telefon</label><input id="fPhone" required type="tel" placeholder="05xx xxx xx xx"></div>
+      <div class="f"><label for="fTreat">Tedavi</label><select id="fTreat"></select></div>
+      <div class="f"><label for="fDay">Tercih edilen gün</label><select id="fDay"></select></div>
+      <div class="f full"><label for="fNote">Not (isteğe bağlı)</label><textarea id="fNote" rows="3" placeholder="Şikâyetinizi kısaca yazabilirsiniz"></textarea></div>
+      <label class="chk"><input type="checkbox" required> <span>Kişisel verilerimin randevu amacıyla işlenmesine ilişkin <a href="#" style="text-decoration:underline">KVKK Aydınlatma Metni</a>'ni okudum.</span></label>
+      <button class="btn btn-primary" type="submit">WhatsApp ile Randevu Al</button>
+    </form>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Saatler &amp; Konum</span>
+      <h2>Hoşdere Caddesi'nin tam üzerindeyiz</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="hours">
+        <table id="hoursTable"></table>
+        <div class="contact-list">
+          <a href="tel:+905444387889">📞 <span><b>0544 438 78 89</b></span></a>
+          <div>📍 <span>Aziziye Mah. Hoşdere Cd. No:149/B, 06690 Çankaya / Ankara</span></div>
+          <a href="https://www.google.com/maps/search/?api=1&query=39.8873364,32.8473183" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">→ Yol tarifi al</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Dentvista konum" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=39.8873364,32.8473183&z=17&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sss" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">SSS</span><h2>Sık sorulan sorular</h2></div>
+    <div class="faq">
+      <details><summary>İlk muayenede neler yapılıyor?</summary><p>Ağız içi muayene yapılır, gerekirse röntgen çekilir ve size uygun tedavi seçenekleri anlatılır. Tedaviye karar vermek için acele etmeniz gerekmez.</p></details>
+      <details><summary>Tedavi ücretlerini nasıl öğrenebilirim?</summary><p>Ücretler tedavi planına göre belirlenir. Muayene sonrası planınız ve maliyeti size yazılı olarak açıklanır.</p></details>
+      <details><summary>Cumartesi açık mısınız?</summary><p>Evet. Cumartesi 10:00–18:00 arası hizmet veriyoruz. Pazar günü kapalıyız.</p></details>
+      <details><summary>Diş ağrım çok şiddetli, ne yapmalıyım?</summary><p>Çalışma saatlerinde bizi hemen arayın, size en kısa sürede yer açmaya çalışırız. Yüzünüzde hızla büyüyen şişlik, ateş ya da yutkunma/nefes alma güçlüğü varsa vakit kaybetmeden en yakın acil servise başvurun.</p></details>
+      <details><summary>WhatsApp asistanı nasıl çalışıyor?</summary><p>WhatsApp butonuna dokunduğunuzda doğrudan kliniğimizin WhatsApp hattı açılır. Yapay zekâ asistanımız günün her saatinde boş saatleri gösterir, randevunuzu anında oluşturur ve randevudan 1 gün önce hatırlatma gönderir.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="margin-bottom:10px">Dentvista</div>
+        Aziziye Mah. Hoşdere Cd. No:149/B<br>06690 Çankaya / Ankara
+      </div>
+      <div>Hafta içi 10:00–19:00<br>Cumartesi 10:00–18:00<br>Pazar kapalı</div>
+      <div><a href="tel:+905444387889">0544 438 78 89</a><br><a href="#">KVKK Aydınlatma Metni</a></div>
+    </div>
+    <div class="foot-note">Bu sayfa, Dentvista Ağız ve Diş Sağlığı Polikliniği yönetimine sunulmak üzere hazırlanmış bir tanıtım taslağıdır (demo); kliniğin resmi web sitesi değildir. İçerikler klinik onayı sonrası güncellenecektir.</div>
+  </div>
+</footer>
+
+<!-- WhatsApp butonu: canlıda wa.me linkine, demoda WhatsApp demo ekranına gider -->
+<div class="wa-hint" id="waHint">Merhaba 👋 WhatsApp'tan randevu alın</div>
+<a class="wa-fab" href="#" onclick="openChat();return false" aria-label="WhatsApp'tan randevu al">
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<script>
+/* ===================== Ayarlar ===================== */
+const CLINIC = {
+  name: "Dentvista",
+  phoneDisplay: "0544 438 78 89",
+  phoneTel: "+905444387889",
+  address: "Aziziye Mah. Hoşdere Cd. No:149/B, Çankaya / Ankara",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=39.8873364,32.8473183",
+  // 0=Pazar ... 6=Cumartesi  → [açılış, kapanış] saat; null = kapalı
+  hours: {0:null,1:[10,19],2:[10,19],3:[10,19],4:[10,19],5:[10,19],6:[10,18]}
+};
+const TREATMENTS = [
+  {id:"muayene", name:"Genel muayene", short:"Kontrol ve tedavi planı",
+   info:"İlk muayenede ağız içi kontrol yapılır, gerekirse röntgen çekilir ve size uygun seçenekler anlatılır.",
+   icon:'<path d="M9 3h6v4H9zM5 7h14v14H5z"/><path d="M12 11v6M9 14h6"/>'},
+  {id:"implant", name:"İmplant", short:"Eksik dişler için kalıcı çözüm",
+   info:"Eksik dişlerin yerine çene kemiğine yerleştirilen titanyum vida üzerine diş yapılır. Süreç kemik yapınıza göre planlanır.",
+   icon:'<path d="M8 3h8l-1 5H9z"/><path d="M10 8v3h4V8M9.5 11h5M10 13h4M10.5 15h3M11 17h2M11.5 19h1"/>'},
+  {id:"ortodonti", name:"Ortodonti", short:"Diş teli ve şeffaf plak",
+   info:"Çapraşık dişler ve kapanış bozuklukları diş teli veya şeffaf plaklarla düzeltilir. Süre, vakanın durumuna göre belirlenir.",
+   icon:'<path d="M3 12h18"/><rect x="5" y="9" width="3" height="6" rx="1"/><rect x="10.5" y="9" width="3" height="6" rx="1"/><rect x="16" y="9" width="3" height="6" rx="1"/>'},
+  {id:"kaplama", name:"Kaplama", short:"Zirkonyum ve porselen",
+   info:"Renk, şekil veya yapı kaybı olan dişler zirkonyum ya da porselen kaplamalarla güçlendirilir ve estetik görünüm kazanır.",
+   icon:'<path d="M7 4c2-1 3.5 0 5 .6C13.5 4 15 3 17 4c2.2 1.4 1.8 5 .9 7.6-.7 2-1.1 5.1-2 6-1.1 1-1.9-1.3-2.4-3.2-.4-1.4-.9-2-2-2s-1.6.6-2 2c-.5 1.9-1.3 4.2-2.4 3.2-.9-.9-1.3-4-2-6C4.2 9 3.8 5.4 7 4z"/>'},
+  {id:"dolgu", name:"Dolgu ve kanal", short:"Çürük ve ağrılı dişler",
+   info:"Çürük dişler estetik dolgularla onarılır. İltihap dişin sinirine ulaştıysa kanal tedavisi ile diş korunmaya çalışılır.",
+   icon:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'},
+  {id:"temizlik", name:"Diş taşı temizliği", short:"Diş eti sağlığı ve kontrol",
+   info:"Diş taşları özel aletlerle temizlenir, diş eti sağlığı kontrol edilir. Genellikle 6 ayda bir kontrol önerilir.",
+   icon:'<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>'},
+];
+const DAY = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const MON = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+
+/* ===================== İstanbul saati ===================== */
+function nowIst(){
+  const p = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g = t => +p.find(x=>x.type===t).value;
+  return new Date(Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute")));
+}
+function hhmm(d){return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")}
+function pad(h){return String(h).padStart(2,"0")+":00"}
+
+/* açık / kapalı durumu */
+(function status(){
+  const n = nowIst(), h = CLINIC.hours[n.getUTCDay()], cur = n.getUTCHours()+n.getUTCMinutes()/60;
+  const dot = document.getElementById("openDot"), txt = document.getElementById("openText");
+  if(h && cur>=h[0] && cur<h[1]){dot.classList.add("open");txt.textContent=`Şu an açık · ${pad(h[1])}'a kadar`;}
+  else{
+    let d=0,nx; do{d++;nx=CLINIC.hours[(n.getUTCDay()+d)%7]}while(!nx && d<7);
+    if(h && cur<h[0]){txt.textContent=`Bugün ${pad(h[0])}'da açılıyor`;}
+    else txt.textContent=`Şu an kapalı · ${d===1?"Yarın":DAY[(n.getUTCDay()+d)%7]} ${pad(nx[0])}'da açılıyor`;
+  }
+  /* saat tablosu */
+  const order=[1,2,3,4,5,6,0], t=document.getElementById("hoursTable");
+  t.innerHTML = order.map(i=>`<tr class="${i===n.getUTCDay()?"today":""}"><td>${DAY[i]}${i===n.getUTCDay()?" (bugün)":""}</td><td>${CLINIC.hours[i]?pad(CLINIC.hours[i][0])+" – "+pad(CLINIC.hours[i][1]):"Kapalı"}</td></tr>`).join("");
+})();
+
+/* tedavi kartları */
+document.getElementById("treatGrid").innerHTML = TREATMENTS.map(t=>`
+  <div class="card">
+    <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f6e78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg></div>
+    <h3>${t.name}</h3><p>${t.info}</p>
+    <span class="more" onclick="openChat('treat:${t.id}')">Bu tedavi için randevu →</span>
+  </div>`).join("");
+
+/* önümüzdeki uygun günler & saatler */
+function nextDays(count=6){
+  const n = nowIst(), out=[];
+  for(let i=0;i<14 && out.length<count;i++){
+    const d = new Date(n.getTime()+i*864e5), h = CLINIC.hours[d.getUTCDay()];
+    if(!h) continue;
+    if(i===0 && slots(d).length===0) continue;
+    out.push(d);
+  }
+  return out;
+}
+function slots(d){
+  const h = CLINIC.hours[d.getUTCDay()]; if(!h) return [];
+  const n = nowIst(), today = d.toISOString().slice(0,10)===n.toISOString().slice(0,10);
+  const arr=[]; for(let x=h[0];x<h[1];x++){ if(today && x<=n.getUTCHours()+1) continue; arr.push(x);} return arr;
+}
+function dayLabel(d,i){
+  const n=nowIst(), diff=Math.round((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()))/864e5);
+  const pre = diff===0?"Bugün":diff===1?"Yarın":DAY[d.getUTCDay()];
+  return `${pre}, ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`;
+}
+
+/* randevu formu */
+const fT=document.getElementById("fTreat"), fD=document.getElementById("fDay");
+fT.innerHTML = TREATMENTS.map(t=>`<option value="${t.id}">${t.name}</option>`).join("");
+fD.innerHTML = nextDays().map(d=>`<option value="${d.toISOString().slice(0,10)}">${dayLabel(d)}</option>`).join("");
+document.getElementById("bookForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("fName").value.trim();
+  const t=TREATMENTS.find(x=>x.id===fT.value), dl=fD.options[fD.selectedIndex].text;
+  const note=document.getElementById("fNote").value.trim();
+  window.location.href = waUrl(`Merhaba, ben ${name}. ${dl} günü ${t.name.toLocaleLowerCase("tr")} için randevu almak istiyorum.${note?" Not: "+note:""}`);
+});
+
+/* ===================== WhatsApp yönlendirmesi =====================
+   DEMO=true  → butonlar /whatsapp demo ekranını açar (yapay zekâ asistanı).
+   DEMO=false → butonlar kliniğin gerçek WhatsApp sohbetini açar (wa.me). Canlıda sadece bunu false yap. */
+const DEMO = true;
+const WA_NUMBER = "905444387889";
+function waUrl(text){
+  const t = encodeURIComponent(text || "Merhaba, randevu almak istiyorum");
+  return DEMO ? `/whatsapp?text=${t}` : `https://wa.me/${WA_NUMBER}?text=${t}`;
+}
+function openChat(intent){
+  let text = "Merhaba, randevu almak istiyorum";
+  if(intent && intent.startsWith("treat:")){
+    const t = TREATMENTS.find(x=>x.id===intent.split(":")[1]);
+    if(t) text = `Merhaba, ${t.name.toLocaleLowerCase("tr")} için randevu almak istiyorum`;
+  }
+  window.location.href = waUrl(text);
+}
+let started=false;
+/* sayfa açıldıktan sonra küçük ipucu */
+setTimeout(()=>{const h=document.getElementById("waHint"); if(h && !started) h.style.display="block";},3000);
+document.getElementById("waHint").style.display="none";
+</script>
+</body>
+</html>

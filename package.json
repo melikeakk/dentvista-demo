@@ -1,0 +1,6 @@
+{
+  "name": "dentvista-whatsapp-ai",
+  "private": true,
+  "description": "Dentvista için WhatsApp yapay zekâ randevu asistanı + demo sayfası",
+  "engines": { "node": ">=18" }
+}

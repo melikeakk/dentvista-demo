@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dentvista · WhatsApp Yapay Zekâ Randevu Asistanı — Canlı Demo</title>
+<meta property="og:title" content="Dentvista için WhatsApp Yapay Zekâ Randevu Asistanı — Canlı Demo">
+<meta property="og:description" content="Hastalarınız WhatsApp'tan yazar, yapay zekâ boş saati bulur, randevuyu takviminize kaydeder. Deneyin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2c3a;--teal:#0f6e78;--teal2:#14919b;--mint:#e7f4f3;--ink:#15303b;--muted:#5d727a;--line:#dfe8e9;
+  --wa:#25D366;--wahead:#075E54;--wabg:#efeae2;--me:#d9fdd3;--blue:#027eb5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f5f8f8;line-height:1.5}
+button{font:inherit;cursor:pointer}
+
+/* ---------- üst bölüm ---------- */
+.top{background:linear-gradient(135deg,#0d2c3a 0%,#0f6e78 100%);color:#fff;padding:26px 22px 90px}
+.top-in{max-width:1220px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;opacity:.9}
+.brand i{background:rgba(255,255,255,.14);padding:5px 11px;border-radius:999px;font-style:normal;font-size:12.5px}
+.top h1{font-size:clamp(25px,3.4vw,40px);line-height:1.15;letter-spacing:-.8px;margin:16px 0 10px;max-width:860px}
+.top h1 em{font-style:normal;color:#7ee7c9}
+.top p{color:#bcd6da;max-width:760px;font-size:16.5px}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.vals span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);padding:8px 13px;border-radius:12px;font-size:13.5px;font-weight:600}
+
+/* ---------- sahne ---------- */
+.stage{max-width:1220px;margin:-64px auto 0;padding:0 18px 40px;display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start}
+.stage>*,.panel>*{min-width:0}
+.label{font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#fff;margin:0 0 10px 6px}
+.label.dark{color:var(--muted)}
+
+/* telefon */
+.phone{background:#111;border-radius:44px;padding:11px;box-shadow:0 30px 70px rgba(13,44,58,.35)}
+.screen{border-radius:34px;overflow:hidden;height:min(760px,calc(100vh - 60px));min-height:560px;display:flex;flex-direction:column;background:var(--wabg)}
+.status{background:var(--wahead);color:#fff;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;padding:9px 22px 2px}
+.wa-head{background:var(--wahead);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px 10px}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 38px}
+.wa-head b{display:block;font-size:15.5px;line-height:1.2}
+.wa-head small{font-size:12px;opacity:.85}
+.wa-head .ic{margin-left:auto;display:flex;gap:18px;opacity:.9}
+.chat{flex:1;overflow-y:auto;padding:12px 10px 6px;background:var(--wabg) radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:18px 18px;scroll-behavior:smooth}
+.day{margin:4px auto 10px;background:#fff;border-radius:8px;font-size:12px;color:#54656f;padding:4px 10px;width:max-content;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.enc{margin:0 auto 12px;background:#ffeecd;color:#54656f;font-size:12px;border-radius:8px;padding:7px 10px;text-align:center;max-width:92%}
+.m{max-width:86%;padding:7px 10px 5px;border-radius:9px;font-size:14.4px;line-height:1.42;margin-bottom:6px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .16s ease}
+.m time{float:right;font-size:10.5px;color:#7b8b8f;margin:6px 0 -3px 10px}
+.m.in{background:#fff;border-top-left-radius:2px}
+.m.out{background:var(--me);margin-left:auto;border-top-right-radius:2px}
+.m.out time::after{content:" ✓✓";color:#53bdeb}
+.btns{display:flex;flex-direction:column;gap:5px;margin:-2px 0 8px;max-width:86%}
+.btns button{background:#fff;border:0;border-radius:9px;padding:9px;font-size:14px;font-weight:600;color:var(--blue);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.btns button:disabled{color:#a4b4ba;cursor:default}
+.typing{display:inline-flex;gap:4px;background:#fff;padding:12px 14px;border-radius:9px;margin-bottom:6px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa9ae;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 8px 2px;background:var(--wabg);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;background:#fff;border:1px solid #d6e3e0;color:#0b6b5c;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px}
+.bar{display:flex;gap:7px;padding:7px 8px 10px;background:var(--wabg);align-items:center}
+.bar input{flex:1;border:0;border-radius:24px;padding:12px 16px;font:inherit;font-size:15px;outline:none;background:#fff}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:#00a884;display:grid;place-items:center;flex:0 0 46px}
+.mode{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* klinik paneli */
+.panel{display:grid;gap:18px}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(13,44,58,.08);padding:22px}
+.card h3{font-size:17px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card .sub{font-size:13.5px;color:var(--muted);margin-top:3px}
+.notif-empty{border:2px dashed var(--line);border-radius:16px;padding:18px;color:var(--muted);font-size:14px;text-align:center;margin-top:14px}
+.notif{margin-top:14px;display:grid;gap:10px}
+.n{display:flex;gap:12px;background:#f2fbf6;border:1px solid #c9ecd6;border-radius:16px;padding:13px 14px;animation:slide .35s ease}
+.n.h{background:#fff8e6;border-color:#f3dc9c}
+.n .ni{width:38px;height:38px;border-radius:11px;background:var(--wa);display:grid;place-items:center;flex:0 0 38px;font-size:18px}
+.n.h .ni{background:#f5b82e}
+.n b{display:block;font-size:14.5px;color:var(--navy)}
+.n p{font-size:13.5px;color:#3d5560}
+.n small{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;background:#0d2c3a;color:#7ee7c9;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:1px}
+
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.days{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.days button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25}
+.days button b{display:block;font-size:16px;color:var(--navy)}
+.days button.on{border-color:var(--teal);background:var(--mint);color:var(--teal)}
+.days button.has{position:relative}
+.days button.has::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--wa)}
+.grid{margin-top:14px;display:grid;grid-template-columns:52px 1fr;font-size:13px;border-top:1px solid var(--line);position:relative}
+.grid .t{color:var(--muted);padding:0 6px;border-bottom:1px solid var(--line);height:34px;display:flex;align-items:center}
+.grid .c{border-bottom:1px solid var(--line);border-left:1px solid var(--line);height:34px;position:relative}
+.ev{position:absolute;left:4px;right:4px;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;overflow:hidden;z-index:2}
+.ev.busy{background:#eef2f3;color:#7c8f95;border:1px solid #e1e8ea}
+.ev.new{background:#d8f7e3;color:#0b5c35;border:1.5px solid #3ccf7a;box-shadow:0 4px 14px rgba(37,211,102,.25);animation:pulse 1.4s ease 2}
+.closed{padding:26px;text-align:center;color:var(--muted);font-size:14px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#eef2f3;border:1px solid #dbe3e5}
+.legend span.g::before{background:#d8f7e3;border-color:#3ccf7a}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.how div{background:var(--mint);border-radius:14px;padding:14px;font-size:13.5px;color:#36515b}
+.how b{display:block;color:var(--navy);font-size:14.5px;margin-bottom:3px}
+.entry{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.entry span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.wabtn{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#073b21;font-weight:800;border-radius:999px;padding:10px 16px;font-size:14px;margin-top:12px}
+
+.foot{max-width:1220px;margin:0 auto;padding:10px 22px 40px;font-size:12.5px;color:#7b8f95}
+
+/* mobil sekmeler */
+.tabs{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes slide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.02)}}
+
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr;margin-top:-56px}
+  .phone-wrap{max-width:430px;width:100%;margin:0 auto}
+  .how{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .top{padding:18px 16px 70px}
+  .top p{font-size:15px}
+  .vals span{font-size:12.5px;padding:6px 10px}
+  .stage{padding:0 0 30px;margin-top:-50px;gap:0}
+  .tabs{display:flex;position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);margin:0}
+  .tabs button{flex:1;border:0;background:none;padding:13px 6px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;position:relative}
+  .tabs button.on{color:var(--teal);border-color:var(--teal)}
+  .tabs .badge{display:none;background:#ff3b30;color:#fff;font-size:11px;border-radius:999px;padding:1px 6px;margin-left:5px}
+  .tabs .badge.show{display:inline}
+  .label{display:none}
+  .phone{border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{border-radius:0;height:calc(100svh - 50px);min-height:480px}
+  .status{display:none}
+  .panel{padding:14px}
+  body.v-chat .panel{display:none}
+  body.v-panel .phone-wrap{display:none}
+}
+</style>
+</head>
+<body class="v-chat">
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><a href="/" style="color:#7ee7c9;text-decoration:none">← Web sitesine dön</a> · Dentvista için hazırlandı <i>Canlı demo</i></div>
+    <h1>Hastalarınız WhatsApp'tan yazsın, <em>yapay zekâ randevuyu</em> saniyeler içinde oluştursun.</h1>
+    <p>Sekreter beklemeden, mesai dışında bile. Asistan takviminizdeki boş saatleri görür, hastaya önerir, randevuyu kaydeder ve size bildirir. Sitedeki WhatsApp butonuna basan hasta tam olarak bu ekranı görür. Aşağıdan hasta gibi yazarak deneyin.</p>
+    <div class="vals">
+      <span>🕐 7/24 randevu, gece ve hafta sonu dahil</span>
+      <span>📅 Sadece gerçekten boş saatler önerilir</span>
+      <span>🔔 Randevu anında telefonunuza düşer</span>
+      <span>⏰ 1 gün önce otomatik hatırlatma</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="on" data-v="chat" onclick="view('chat')">📱 Hasta (WhatsApp)</button>
+  <button data-v="panel" onclick="view('panel')">🏥 Klinik ekranı <span class="badge" id="tabBadge">0</span></button>
+</nav>
+
+<main class="stage">
+  <div class="phone-wrap">
+    <div class="label">Hastanın telefonu · WhatsApp</div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span id="clock">13:10</span><span>●●● 5G ▮</span></div>
+      <div class="wa-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+        <div class="av"><svg width="24" height="24" viewBox="0 0 40 40"><path d="M13 12.5c2.6-1.6 4.6-.6 7 .4 2.4-1 4.4-2 7-.4 2.8 1.8 2.4 6.2 1.2 9.6-.9 2.6-1.4 6.5-2.6 7.6-1.4 1.2-2.4-1.6-3-4-.5-1.8-1.1-2.6-2.6-2.6s-2.1.8-2.6 2.6c-.6 2.4-1.6 5.2-3 4-1.2-1.1-1.7-5-2.6-7.6-1.2-3.4-1.6-7.8 1.2-9.6z" fill="#0f6e78"/></svg></div>
+        <div><b>Dentvista Diş Polikliniği</b><small id="sub">çevrimiçi</small></div>
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+      </div>
+      <div class="chat" id="chat">
+        <div class="day">BUGÜN</div>
+        <div class="enc">🔒 Demo · Gerçekte bu konuşma hastanın kendi WhatsApp uygulamasında, kliniğin numarasıyla geçer.</div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <form class="bar" id="bar">
+        <input id="inp" placeholder="Mesaj yazın…" autocomplete="off" maxlength="500">
+        <button class="send" aria-label="Gönder"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
+      </form>
+    </div></div>
+    <div class="mode" id="mode">Bağlanıyor…</div>
+  </div>
+
+  <div class="panel">
+    <div class="label">Klinik ekranı · sizin göreceğiniz</div>
+
+    <div class="card">
+      <h3>🔔 Telefonunuza gelen bildirimler</h3>
+      <div class="sub">Asistan randevu oluşturduğunda ya da hasta bir yetkili istediğinde anında haber verir.</div>
+      <div class="notif" id="notif"><div class="notif-empty">Henüz bildirim yok. Soldaki WhatsApp ekranından bir randevu oluşturun 👈</div></div>
+    </div>
+
+    <div class="card">
+      <div class="cal-head">
+        <div><h3>📅 Randevu takviminiz</h3><div class="sub">Asistan sadece boş saatleri önerir; telefonla aldığınız randevuları da görür.</div></div>
+        <div class="legend"><span>Dolu</span><span class="g">WhatsApp asistanı</span></div>
+      </div>
+      <div class="days" id="days"></div>
+      <div id="grid"></div>
+    </div>
+
+    <div class="card">
+      <h3>⚙️ Nasıl çalışır?</h3>
+      <div class="how">
+        <div><b>1 · Hasta yazar</b>Sitenizdeki, Google Haritalar profilinizdeki ya da Instagram'daki WhatsApp butonuna dokunur; doğrudan sizin numaranıza yazar.</div>
+        <div><b>2 · Yapay zekâ randevuyu oluşturur</b>Tedaviyi ve günü sorar, takviminizdeki boş saatleri önerir, onay alıp kaydeder.</div>
+        <div><b>3 · Siz sadece hastayı karşılarsınız</b>Randevu takviminize düşer, size bildirim gelir, hastaya 1 gün önce hatırlatma gider.</div>
+      </div>
+      <div class="entry">
+        <span>🌐 dentvista.com</span><span>📍 Google Haritalar</span><span>📸 Instagram</span><span>🧾 Klinikteki QR kod</span>
+      </div>
+      <div class="wabtn">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="#073b21"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>
+        WhatsApp'tan Randevu Al
+      </div>
+      <div class="sub" style="margin-top:8px">↑ Sitenize eklenecek buton örneği</div>
+    </div>
+  </div>
+</main>
+
+<div class="foot">Bu sayfa Dentvista Ağız ve Diş Sağlığı Polikliniği yönetimine sunulmak üzere hazırlanmış bir tanıtım demosudur. Takvimdeki dolu saatler temsilidir; burada oluşturulan randevular gerçek değildir ve kimseye mesaj gönderilmez.</div>
+
+<script>
+/* ================= ayarlar (lib/config.js ile aynı) ================= */
+const HOURS={0:null,1:[10,19],2:[10,19],3:[10,19],4:[10,19],5:[10,19],6:[10,18]};
+const STEP=30, LEAD=60;
+const TREAT=[
+ {id:"muayene",name:"Muayene / ilk görüşme",dur:30},{id:"implant",name:"İmplant",dur:60},
+ {id:"ortodonti",name:"Ortodonti",dur:30},{id:"estetik",name:"Estetik diş hekimliği",dur:60},
+ {id:"beyazlatma",name:"Diş beyazlatma",dur:60},{id:"kanal",name:"Kanal tedavisi",dur:60},
+ {id:"dolgu",name:"Dolgu",dur:45},{id:"cocuk",name:"Çocuk diş hekimliği",dur:30}];
+const DAY=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"], DS=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+const MON=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+
+/* ================= zaman ================= */
+function nowIst(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return new Date(Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute")))}
+const ymd=d=>d.toISOString().slice(0,10), dow=s=>new Date(s+"T00:00:00Z").getUTCDay();
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"), toMin=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
+const addDays=(s,i)=>ymd(new Date(new Date(s+"T00:00:00Z").getTime()+i*864e5));
+const nowMin=()=>{const n=nowIst();return n.getUTCHours()*60+n.getUTCMinutes()};
+function dayLabel(s){const d=new Date(s+"T00:00:00Z"),diff=Math.round((d-new Date(ymd(nowIst())+"T00:00:00Z"))/864e5);return `${diff===0?"Bugün":diff===1?"Yarın":DAY[d.getUTCDay()]}, ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`}
+const clockNow=()=>hm(nowMin());
+
+/* ================= demo takvim (lib/demo-calendar.js ile aynı) ================= */
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function seedBusyHours(s){const h=HOURS[dow(s)];if(!h)return[];const o=[];for(let x=h[0];x<h[1];x++)if(fnv(s+"-"+x)%100<45)o.push(x);return o}
+const bookings=[];
+function busyMin(s){const b=seedBusyHours(s).map(x=>[x*60,x*60+60]);bookings.filter(k=>k.tarih===s).forEach(k=>b.push([toMin(k.saat),toMin(k.saat)+k.sure_dk]));return b}
+function freeSlots(s,dur){const h=HOURS[dow(s)];if(!h)return[];const today=s===ymd(nowIst()),early=nowMin()+LEAD,b=busyMin(s),o=[];
+  for(let m=h[0]*60;m+dur<=h[1]*60;m+=STEP){if(today&&m<early)continue;if(b.some(([a,e])=>m<e&&m+dur>a))continue;o.push(hm(m))}return o}
+function openDays(n=6){const o=[];let s=ymd(nowIst());for(let i=0;i<20&&o.length<n;i++){const d=addDays(s,i);if(HOURS[dow(d)])o.push(d)}return o}
+
+/* ================= sohbet arayüzü ================= */
+const chat=document.getElementById("chat");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const fmt=s=>esc(s).replace(/\*(.+?)\*/g,"<b>$1</b>").replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#027eb5">$1</a>');
+function down(){chat.scrollTop=chat.scrollHeight}
+function out(t){lock();const m=document.createElement("div");m.className="m out";m.innerHTML=fmt(t)+`<time>${clockNow()}</time>`;chat.appendChild(m);down()}
+function inc(t,btns){const m=document.createElement("div");m.className="m in";m.innerHTML=fmt(t)+`<time>${clockNow()}</time>`;chat.appendChild(m);
+  if(btns&&btns.length){const w=document.createElement("div");w.className="btns";btns.forEach(b=>{const x=document.createElement("button");x.textContent=b.l;x.onclick=()=>{out(b.l);b.go()};w.appendChild(x)});chat.appendChild(w)}down()}
+function lock(){chat.querySelectorAll(".btns button").forEach(b=>b.disabled=true)}
+let typingEl=null;
+function typing(on){const sub=document.getElementById("sub");if(on){if(typingEl)return;typingEl=document.createElement("div");typingEl.className="typing";typingEl.innerHTML="<i></i><i></i><i></i>";chat.appendChild(typingEl);sub.textContent="yazıyor…";down()}else{typingEl&&typingEl.remove();typingEl=null;sub.textContent="çevrimiçi"}}
+let q=Promise.resolve();
+function say(t,btns){q=q.then(()=>new Promise(r=>{typing(true);setTimeout(()=>{typing(false);inc(t,btns);r()},Math.min(1300,350+t.length*5))}))}
+
+/* ================= klinik paneli ================= */
+let selDay=null, nCount=0;
+function notify(kind,title,body,extra){
+  const box=document.getElementById("notif");const e=box.querySelector(".notif-empty");if(e)e.remove();
+  const n=document.createElement("div");n.className="n"+(kind==="h"?" h":"");
+  n.innerHTML=`<div class="ni">${kind==="h"?"💬":"✅"}</div><div><b>${title}${extra?`<span class="tag">${extra}</span>`:""}</b><p>${body}</p><small>${clockNow()} · WhatsApp asistanı</small></div>`;
+  box.prepend(n);nCount++;const b=document.getElementById("tabBadge");if(!document.body.classList.contains("v-panel")){b.textContent=nCount;b.classList.add("show")}
+}
+function renderDays(){const el=document.getElementById("days");el.innerHTML=openDays(7).map(d=>{const dd=new Date(d+"T00:00:00Z");const has=bookings.some(b=>b.tarih===d);
+  return `<button class="${d===selDay?"on":""} ${has?"has":""}" onclick="pick('${d}')">${DS[dd.getUTCDay()]}<b>${dd.getUTCDate()}</b></button>`}).join("")}
+function pick(d){selDay=d;renderDays();renderGrid()}
+function renderGrid(){const g=document.getElementById("grid"),h=HOURS[dow(selDay)];
+  if(!h){g.innerHTML='<div class="closed">Kapalı</div>';return}
+  const rows=[];for(let m=h[0]*60;m<h[1]*60;m+=30)rows.push(m);
+  let html='<div class="grid">';rows.forEach(m=>{html+=`<div class="t">${m%60===0?hm(m):""}</div><div class="c" data-m="${m}"></div>`});html+="</div>";g.innerHTML=html;
+  const place=(start,dur,cls,txt)=>{const cell=g.querySelector(`.c[data-m="${start-start%30}"]`);if(!cell)return;const ev=document.createElement("div");ev.className="ev "+cls;
+    ev.style.top=((start%30)/30*34+2)+"px";ev.style.height=(dur/30*34-4)+"px";ev.innerHTML=txt;cell.appendChild(ev)};
+  seedBusyHours(selDay).forEach(x=>place(x*60,60,"busy","Dolu · mevcut randevu"));
+  bookings.filter(b=>b.tarih===selDay).forEach(b=>place(toMin(b.saat),b.sure_dk,"new",`🦷 ${esc(b.hasta_adi)} · ${esc(b.tedavi_adi)} · ${b.saat}`));
+}
+function addBooking(b){
+  bookings.push(b);pick(b.tarih);
+  const after=!(HOURS[dow(ymd(nowIst()))]&&nowMin()>=HOURS[dow(ymd(nowIst()))][0]*60&&nowMin()<HOURS[dow(ymd(nowIst()))][1]*60);
+  notify("b","Yeni randevu oluşturuldu",`👤 ${esc(b.hasta_adi)} · 🦷 ${esc(b.tedavi_adi)}<br>📅 ${esc(b.gun||dayLabel(b.tarih))} · 🕐 ${b.saat}<br>Takviminize eklendi, hastaya hatırlatma planlandı.`,after?"Mesai dışında alındı":null);
+}
+function view(v){document.body.className="v-"+v;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="panel"){nCount=0;document.getElementById("tabBadge").classList.remove("show")}
+  const t=document.querySelector(".tabs");window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY,behavior:"instant"})}
+
+/* ================= yapay zekâ modu ================= */
+let AI=false; const history=[]; let busy=false;
+async function sendAI(text){
+  history.push({role:"user",content:text});busy=true;typing(true);
+  try{
+    const r=await fetch("/api/demo-chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:history.slice(-30),bookings})});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();typing(false);
+    history.push({role:"assistant",content:j.reply});inc(j.reply);
+    if(j.booking)addBooking(j.booking);
+    if(j.handoff)notify("h","Hasta bir yetkiliyle görüşmek istiyor",esc(j.handoff));
+  }catch(e){
+    typing(false);history.pop();
+    if(history.length>40){inc("Bu demo oturumu doldu 🙂 Sayfayı yenileyerek tekrar deneyebilirsiniz.");}
+    else{AI=false;setMode();say("(Yapay zekâ bağlantısı şu an kurulamadı; demo senaryo moduna geçti.)");scripted(text)}
+  }
+  busy=false;
+}
+function trimHistory(){while(history.length>30)history.shift();while(history.length&&history[0].role!=="user")history.shift()}
+
+/* ================= senaryo modu (yapay zekâ anahtarı yoksa / dosya olarak açılırsa) ================= */
+let pending=null;
+const MAIN=()=>[{l:"📅 Randevu almak istiyorum",go:askT},{l:"📍 Adres ve çalışma saatleri",go:addr},{l:"💬 Bir yetkiliyle görüşmek",go:human}];
+function greet(){say("Merhaba, Dentvista Ağız ve Diş Sağlığı Polikliniği'ne hoş geldiniz 👋\nBen randevu asistanıyım. Size hemen randevu oluşturabilirim.\n\nNasıl yardımcı olabilirim?",MAIN())}
+function askT(){say("Hangi tedavi için gelmek istersiniz? Emin değilseniz *Muayene* seçebilirsiniz.",TREAT.slice(0,6).map(t=>({l:t.name,go:()=>askD(t)})))}
+function askD(t){say(`*${t.name}* için hangi gün size uygun?`,openDays(5).map(d=>({l:dayLabel(d),go:()=>askH(t,d)})))}
+function askH(t,d){const f=freeSlots(d,t.dur);if(!f.length){say(`${dayLabel(d)} günü maalesef dolu 😔 Başka bir gün seçelim:`,openDays(6).filter(x=>x!==d).slice(0,4).map(x=>({l:dayLabel(x),go:()=>askH(t,x)})));return}
+  const pickS=f.filter((_,i)=>i%Math.max(1,Math.floor(f.length/5))===0).slice(0,5);
+  say(`${dayLabel(d)} için takvimimizdeki boş saatler 👇`,pickS.map(s=>({l:s,go:()=>askN(t,d,s)})))}
+function askN(t,d,s){say("Harika 👍 Randevuyu kimin adına oluşturayım? Adınızı ve soyadınızı yazar mısınız?");pending=n=>conf(t,d,s,n)}
+function conf(t,d,s,n){say(`Kontrol edelim:\n\n👤 *${n}*\n🦷 ${t.name}\n📅 ${dayLabel(d)}\n🕐 ${s}\n📍 Hoşdere Cad. No:149/B\n\nOnaylıyor musunuz?`,[{l:"✅ Onaylıyorum",go:()=>book(t,d,s,n)},{l:"Değiştirmek istiyorum",go:askT}])}
+function book(t,d,s,n){if(!freeSlots(d,t.dur).includes(s)){say("Bu saat az önce doldu 😔 Yeni saatlere bakalım.");return askH(t,d)}
+  const b={hasta_adi:n,tedavi:t.id,tedavi_adi:t.name,tarih:d,saat:s,sure_dk:t.dur,gun:dayLabel(d)};
+  say(`Randevunuz oluşturuldu ✅\n\n📅 ${dayLabel(d)} · 🕐 ${s}\n📍 Aziziye Mah. Hoşdere Cad. No:149/B, Çankaya\n\nRandevunuzdan 1 gün önce size buradan hatırlatma göndereceğiz. Görüşmek üzere ${n.split(" ")[0]} 😊`,[{l:"Ana menü",go:()=>say("Başka nasıl yardımcı olabilirim?",MAIN())}]);
+  q=q.then(()=>addBooking(b))}
+function addr(){say("📍 Aziziye Mah. Hoşdere Cad. No:149/B, Çankaya / Ankara\n\n🕐 Pazartesi–Cuma 10:00–19:00\nCumartesi 10:00–18:00\nPazar kapalı",[{l:"📅 Randevu al",go:askT}])}
+function human(){say("Mesajınızı ekibimize ilettim 👩‍⚕️ Mesai saatinde en kısa sürede buradan size dönüş yapılacak.",[{l:"Ana menü",go:()=>say("Başka nasıl yardımcı olabilirim?",MAIN())}]);q=q.then(()=>notify("h","Hasta bir yetkiliyle görüşmek istiyor","Hasta WhatsApp'tan yetkili talep etti."))}
+function scripted(text){
+  if(pending){const p=pending;pending=null;return p(text.trim())}
+  const t=text.toLocaleLowerCase("tr");
+  if(/fiyat|ücret|ucret|kaç para|ne kadar/.test(t))return say("Ücretler muayene sonrası tedavi planınıza göre belirlenir 🙏 Size bir muayene randevusu oluşturayım mı?",[{l:"Muayene randevusu al",go:()=>askD(TREAT[0])},{l:"Ana menü",go:greet}]);
+  if(/ağrı|agri|acil|şiş|zonk/.test(t))return say("Geçmiş olsun 🙏 Size en yakın boş saati bulalım. Yüzde hızla büyüyen şişlik, ateş ya da nefes almada güçlük varsa lütfen hemen en yakın acil servise başvurun.",[{l:"En yakın randevu",go:()=>askH(TREAT[0],openDays(1)[0])}]);
+  if(/adres|nerede|konum|saat kaç|açık|cumartesi|pazar/.test(t))return addr();
+  const tr=TREAT.find(x=>t.includes(x.name.toLocaleLowerCase("tr").split(/[ /]/)[0]));if(tr)return askD(tr);
+  if(/randevu|gelmek|muayene/.test(t))return askT();
+  greet();
+}
+
+/* ================= giriş ================= */
+const CHIPS=["Yarın implant için randevu alabilir miyim?","Cumartesi öğleden sonra boşluk var mı?","Fiyatlarınız nedir?","Dişim çok ağrıyor","Çocuğum için muayene"];
+function renderChips(){document.getElementById("chips").innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join("");
+  document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>submit(b.textContent))}
+function setMode(){document.getElementById("mode").innerHTML=AI?"🧠 <b>Yapay zekâ modu</b> · Dilediğiniz gibi serbestçe yazabilirsiniz.":"🧭 Demo senaryo modu · Butonlarla ilerleyin ya da yazın."}
+function submit(text){text=text.trim();if(!text||busy)return;out(text);document.getElementById("chips").style.display="none";
+  if(AI){trimHistory();sendAI(text)}else scripted(text)}
+document.getElementById("bar").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("inp");submit(i.value);i.value=""});
+
+(async function init(){
+  document.getElementById("clock").textContent=clockNow();
+  const first=openDays(1)[0];pick(first);
+  try{const r=await fetch("/api/demo-chat",{cache:"no-store"});AI=r.ok&&(await r.json()).ai}catch(e){AI=false}
+  setMode();renderChips();
+  const pre=new URLSearchParams(location.search).get("text");
+  if(pre){const i=document.getElementById("inp");i.value=pre.slice(0,500);document.getElementById("chips").style.display="none";
+    setTimeout(()=>{q=q.then(()=>{const h=document.createElement("div");h.className="enc";h.textContent="Siteden gelen hazır mesaj kutuda 👇 Göndermek için ➤ tuşuna basın (gerçek WhatsApp'ta da böyle açılır).";chat.appendChild(h);down()})},0);
+    if(window.innerWidth<=560){const t=document.querySelector(".tabs");window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY,behavior:"instant"})}}
+  if(AI){const hello="Merhaba, Dentvista Ağız ve Diş Sağlığı Polikliniği'ne hoş geldiniz 👋\nBen yapay zekâ randevu asistanıyım. Hangi tedavi için, ne zaman gelmek istediğinizi yazmanız yeterli; boş saatlere bakıp randevunuzu hemen oluşturayım.";
+    say(hello)}
+  else greet();
+})();
+</script>
+</body>
+</html>
